@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 1 Conference Registration — GHMW 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">GHMW 2026</a>
+      <nav class="nav">
+        <a href="index.html" class="nav-link"
+           data-ko="홈" data-en="Home">홈</a>
+        <a href="program.html" class="nav-link"
+           data-ko="프로그램" data-en="Program">프로그램</a>
+        <a href="register.html" class="nav-link"
+           data-ko="참가 등록" data-en="Register">참가 등록</a>
+      </nav>
+      <button class="lang-toggle" id="langToggle" aria-label="Toggle language">EN</button>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="page-hero-title"
+          data-ko="Day 1 컨퍼런스 등록" data-en="Day 1 Conference Registration">Day 1 컨퍼런스 등록</h1>
+      <p class="page-hero-subtitle"
+         data-ko="Academic Conference에 온라인 또는 오프라인으로 참여하실 수 있습니다."
+         data-en="You can join the Academic Conference online or offline.">Academic Conference에 온라인 또는 오프라인으로 참여하실 수 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- Registration Form -->
+  <section class="section">
+    <div class="container">
+      <form class="reg-form" id="confRegistrationForm" novalidate>
+        <!-- Name -->
+        <div class="form-group">
+          <label for="confName" class="form-label">
+            <span data-ko="이름" data-en="Name">이름</span>
+            <span class="required">*</span>
+          </label>
+          <input type="text" id="confName" name="name" class="form-input"
+                 data-placeholder-ko="이름을 입력하세요"
+                 data-placeholder-en="Enter your name"
+                 placeholder="이름을 입력하세요" required>
+          <span class="form-error" id="confNameError"></span>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="confEmail" class="form-label">
+            <span data-ko="이메일" data-en="Email">이메일</span>
+            <span class="required">*</span>
+            <span class="form-hint"
+                  data-ko="(Zoom 링크 발송용)"
+                  data-en="(For Zoom link delivery)">(Zoom 링크 발송용)</span>
+          </label>
+          <input type="email" id="confEmail" name="email" class="form-input"
+                 data-placeholder-ko="이메일 주소를 입력하세요"
+                 data-placeholder-en="Enter your email address"
+                 placeholder="이메일 주소를 입력하세요" required>
+          <span class="form-error" id="confEmailError"></span>
+        </div>
+
+        <!-- Phone (Optional) -->
+        <div class="form-group">
+          <label for="confPhone" class="form-label">
+            <span data-ko="핸드폰번호" data-en="Phone Number">핸드폰번호</span>
+            <span class="form-hint"
+                  data-ko="(선택 입력)"
+                  data-en="(Optional)">(선택 입력)</span>
+          </label>
+          <input type="tel" id="confPhone" name="phone" class="form-input"
+                 data-placeholder-ko="010-0000-0000"
+                 data-placeholder-en="010-0000-0000"
+                 placeholder="010-0000-0000">
+          <span class="form-error" id="confPhoneError"></span>
+        </div>
+
+        <!-- Affiliation -->
+        <div class="form-group">
+          <label for="confAffiliation" class="form-label">
+            <span data-ko="소속기관" data-en="Affiliation">소속기관</span>
+            <span class="required">*</span>
+          </label>
+          <input type="text" id="confAffiliation" name="affiliation" class="form-input"
+                 data-placeholder-ko="소속기관을 입력하세요"
+                 data-placeholder-en="Enter your affiliation"
+                 placeholder="소속기관을 입력하세요" required>
+          <span class="form-error" id="confAffiliationError"></span>
+        </div>
+
+        <!-- Attendance Type -->
+        <div class="form-group">
+          <label class="form-label">
+            <span data-ko="참여 방식" data-en="Attendance Type">참여 방식</span>
+            <span class="required">*</span>
+          </label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="attend_type" value="offline" class="radio-input">
+              <span class="radio-custom"></span>
+              <span data-ko="오프라인 (현장 참석)" data-en="Offline (In-person)">오프라인 (현장 참석)</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="attend_type" value="online" class="radio-input">
+              <span class="radio-custom"></span>
+              <span data-ko="온라인 (Zoom)" data-en="Online (Zoom)">온라인 (Zoom)</span>
+            </label>
+          </div>
+          <span class="form-error" id="confAttendError"></span>
+        </div>
+
+        <!-- Submit -->
+        <div class="form-actions">
+          <button type="submit" class="btn btn-conf btn-full" id="confSubmitBtn"
+                  data-ko="등록하기" data-en="Register">등록하기</button>
+        </div>
+      </form>
+
+      <!-- Success Message -->
+      <div class="success-message" id="confSuccessMessage" style="display:none;">
+        <div class="success-icon">&#10003;</div>
+        <h2 data-ko="등록이 완료되었습니다!" data-en="Registration Complete!">등록이 완료되었습니다!</h2>
+        <p data-ko="감사합니다. 컨퍼런스 관련 안내는 등록하신 이메일로 발송됩니다."
+           data-en="Thank you. Conference details will be sent to your registered email.">감사합니다. 컨퍼런스 관련 안내는 등록하신 이메일로 발송됩니다.</p>
+        <a href="index.html" class="btn btn-outline"
+           data-ko="홈으로 돌아가기" data-en="Back to Home">홈으로 돌아가기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-title">Global Healthcare Mobility Week 2026</p>
+      <div class="footer-orgs">
+        <p data-ko="주최: 가톨릭대학교 바이오메디컬소프트웨어학과 (PHI Lab) · 신시내티대학교 DAAP (EPIC-Co Lab)"
+           data-en="Hosted by: Catholic Univ. of Korea, Dept. of Biomedical SW (PHI Lab) · Univ. of Cincinnati DAAP (EPIC-Co Lab)">주최: 가톨릭대학교 바이오메디컬소프트웨어학과 (PHI Lab) · 신시내티대학교 DAAP (EPIC-Co Lab)</p>
+        <p data-ko="후원: 한국연구재단 (NRF)"
+           data-en="Supported by: National Research Foundation of Korea (NRF)">후원: 한국연구재단 (NRF)</p>
+      </div>
+      <div class="footer-logos">
+        <img src="images/가톨릭대학교-로고-가로-PNG.png" alt="가톨릭대학교" class="footer-logo">
+        <img src="images/phi-lab-logo.png" alt="PHI Lab" class="footer-logo footer-logo--phi">
+        <img src="images/University_of_Cincinnati_logo.png" alt="University of Cincinnati" class="footer-logo">
+        <img src="images/EPIC_LOGO_VECTOR_WH-01.png" alt="EPIC-Co Lab" class="footer-logo footer-logo--epic">
+        <img src="images/nrf-logo.png" alt="NRF 한국연구재단" class="footer-logo footer-logo--nrf">
+      </div>
+      <p class="footer-contact"
+         data-ko="문의: philab.cuk@gmail.com"
+         data-en="Contact: philab.cuk@gmail.com">문의: philab.cuk@gmail.com</p>
+      <p class="footer-copy">&copy; 2026 CUK PHI Lab, GHMW. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
