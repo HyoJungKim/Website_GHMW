@@ -488,6 +488,9 @@ img {
   min-height: 380px;
   display: flex;
   border: 1px solid rgba(255,255,255,0.08);
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
 }
 
 .card-bg {
@@ -796,7 +799,9 @@ img {
 }
 
 .timeline-time {
+  width: 140px;
   min-width: 140px;
+  flex-shrink: 0;
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--color-accent-light);
@@ -815,7 +820,9 @@ img {
 }
 
 .timeline-speaker {
-  min-width: 150px;
+  width: 160px;
+  min-width: 160px;
+  flex-shrink: 0;
   font-size: 0.85rem;
   color: var(--color-accent-light);
   text-align: right;
@@ -823,7 +830,9 @@ img {
 }
 
 .timeline-affil {
-  min-width: 180px;
+  width: 230px;
+  min-width: 230px;
+  flex-shrink: 0;
   font-size: 0.8rem;
   color: var(--color-text-muted);
   text-align: right;
@@ -839,6 +848,26 @@ img {
 .timeline-item--break .timeline-affil {
   color: var(--color-text-muted);
   font-style: italic;
+}
+
+.day-footnote {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  line-height: 1.5;
+}
+
+.day-image {
+  margin: 1.5rem 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+}
+
+.day-image img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 /* Timeline header row */
