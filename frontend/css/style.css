@@ -654,6 +654,21 @@ img {
   border-bottom: none;
 }
 
+.day-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.day-date {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-warning);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
 .day-header {
   display: flex;
   align-items: center;

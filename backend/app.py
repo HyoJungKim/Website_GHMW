@@ -12,7 +12,7 @@ from database import init_db, insert_registration, get_all_registrations, \
 app = Flask(__name__)
 CORS(app)
 
-PORT = 3000
+PORT = int(os.environ.get('PORT', 3000))
 FRONTEND_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'frontend')
 
 # ============================================================
