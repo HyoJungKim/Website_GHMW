@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ghmw2026.pythonanywhere.com/sitemap.xml
